@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MultiOmicCommunities · interactive networks</title>
+  <meta name="description" content="Interactive views of a four-layer gene multi-network (co-expression, protein-protein interaction, TF and miRNA co-targeting) and its consensus communities.">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fafaf7; --card: #ffffff; --ink: #191919; --ink-2: #5a5a55; --rule: #e3e3dc; --accent: #3b5b8c;
+      --coexp: #e0503c; --ppi: #2f6fd6; --tf: #e3a20b; --mirna: #c74fa6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; --bg: #141513; --card: #1c1d1b; --ink: #ecece8; --ink-2: #a3a39c; --rule: #30312e; --accent: #8fb0e6; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 980px; margin: 0 auto; padding: 56px 24px 72px; }
+    .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 10px; }
+    h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 16px; font-weight: 650; }
+    .lede { font-size: 17.5px; color: var(--ink-2); max-width: 46em; margin: 0 0 28px; }
+    a { color: var(--accent); }
+    .links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; margin-bottom: 44px; }
+    h2 { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; margin: 0 0 16px; }
+    .layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 44px; }
+    .layer { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; }
+    .layer strong { display: block; font-size: 15px; }
+    .layer span { font-size: 13.5px; color: var(--ink-2); }
+    .layer::before { content: ""; display: block; width: 28px; height: 4px; border-radius: 2px; background: var(--c); margin-bottom: 10px; }
+    ol.steps { margin: 0 0 44px; padding-left: 22px; color: var(--ink-2); }
+    ol.steps li { margin-bottom: 6px; }
+    ol.steps b { color: var(--ink); font-weight: 600; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card { display: block; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+    .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+    .card p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+    .card .meta { margin-top: 10px; font-size: 12.5px; color: var(--ink-2); opacity: .85; }
+    .card.feature { grid-column: 1 / -1; }
+    footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-2); }
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Multi-omics network integration</p>
+  <h1>Gene communities in a four-layer multi-network</h1>
+  <p class="lede">Four gene networks, each describing a different kind of relationship, are filtered to their significant backbone, restricted to a shared set of 3,924 genes and partitioned into communities. A consensus across the layers then gives communities supported by several kinds of evidence at once, following the approach of Cantini et&nbsp;al. (2015).</p>
+  <div class="links">
+    <a href="https://github.com/yazid-hoblos/MultiOmicCommunities">Code, data and results on GitHub ↗</a>
+    <a href="https://doi.org/10.1038/srep17386">Cantini et al., Sci. Rep. 5, 17386 (2015) ↗</a>
+  </div>
+
+  <h2>The four layers</h2>
+  <div class="layers">
+    <div class="layer" style="--c: var(--coexp)"><strong>Co-expression</strong><span>mutual information between expression profiles in tumour samples</span></div>
+    <div class="layer" style="--c: var(--ppi)"><strong>Protein–protein interaction</strong><span>experimentally supported physical binding</span></div>
+    <div class="layer" style="--c: var(--tf)"><strong>TF co-targeting</strong><span>genes sharing transcription-factor regulators</span></div>
+    <div class="layer" style="--c: var(--mirna)"><strong>miRNA co-targeting</strong><span>genes sharing microRNA regulators</span></div>
+  </div>
+
+  <h2>Pipeline</h2>
+  <ol class="steps">
+    <li><b>Backbone extraction.</b> The dense weighted layers are sparsified with the disparity filter, keeping only statistically significant edges.</li>
+    <li><b>Shared gene set.</b> Every layer is restricted to the 3,924 genes of the co-expression backbone.</li>
+    <li><b>Per-layer communities.</b> Each layer is partitioned by consensus clustering over repeated Louvain runs.</li>
+    <li><b>Multi-layer consensus.</b> The four layer partitions are combined into one consensus partition.</li>
+  </ol>
+
+  <h2>Interactive networks</h2>
+  <div class="cards">
+    <a class="card feature" href="networks/multilayer_communities.html">
+      <h3>Multi-layer consensus communities</h3>
+      <p>The four layers side by side, with every gene coloured by its multi-layer consensus community.</p>
+      <div class="meta">1,930 nodes · 6,508 edges · large page, allow a few seconds to load</div>
+    </a>
+    <a class="card" href="networks/multilayer.html">
+      <h3>Multi-layer network</h3>
+      <p>Each layer drawn as its own copy of the genes, coloured by layer.</p>
+      <div class="meta">1,930 nodes · 6,508 edges</div>
+    </a>
+    <a class="card" href="networks/multilayer_overlay.html">
+      <h3>Four layers on one gene set</h3>
+      <p>Edges of all four layers drawn between the same 776 genes.</p>
+      <div class="meta">776 nodes · 19,197 edges · heaviest page</div>
+    </a>
+    <a class="card" href="networks/coexpression.html">
+      <h3>Co-expression layer</h3>
+      <p>A sample of the co-expression backbone, edges shaded by strength.</p>
+      <div class="meta">566 nodes · 2,141 edges</div>
+    </a>
+    <a class="card" href="networks/coexpression_communities.html">
+      <h3>Co-expression communities</h3>
+      <p>The same genes coloured by Louvain community.</p>
+      <div class="meta">566 nodes · 2,141 edges</div>
+    </a>
+    <a class="card" href="networks/ppi.html">
+      <h3>Protein–protein interaction layer</h3>
+      <p>A sample of the PPI layer on the shared gene set.</p>
+      <div class="meta">606 nodes · 1,354 edges</div>
+    </a>
+  </div>
+
+  <footer>Networks rendered with vis.js (pyvis). Click a gene to highlight its neighbourhood; use the selector above each network to find a gene or filter nodes and edges.</footer>
+</main>
+</body>
+</html>
