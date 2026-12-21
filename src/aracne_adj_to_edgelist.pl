@@ -1,4 +1,8 @@
 #!/usr/bin/perl
+# Convert ARACNE adjacency output (gene, neighbour, weight, neighbour, weight, ...)
+# into one "gene neighbour weight" line per edge.
+# Taken unchanged from the Gene4x pipeline (Cantini et al., 2015): https://github.com/lcan88/Gene4x
+# Usage: perl src/aracne_adj_to_edgelist.pl -g1 network.adj -g2 network_edgelist.txt
 use Getopt::Long;
 open (STDERR, ">>log_genes_extraction.txt") or die "Can't open STDERR: $!";
 
