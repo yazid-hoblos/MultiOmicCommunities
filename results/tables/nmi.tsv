@@ -1,0 +1,7 @@
+partition_a	partition_b	shared_genes	nmi
+Co-expression	Protein-protein interaction	3277	0.064
+Co-expression	TF co-targeting	1025	0.058
+Co-expression	miRNA co-targeting	3097	0.024
+Protein-protein interaction	TF co-targeting	878	0.032
+Protein-protein interaction	miRNA co-targeting	2642	0.009
+TF co-targeting	miRNA co-targeting	814	0.005

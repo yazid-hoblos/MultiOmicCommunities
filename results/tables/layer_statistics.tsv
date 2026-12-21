@@ -1,0 +1,5 @@
+layer	genes_before	edges_before	genes_layer	edges_layer	density	mean_degree
+Co-expression	3924	32053	3924	32053	0.0042	16.3
+Protein-protein interaction	12005	78645	3277	12763	0.0024	7.8
+TF co-targeting	2548	146328	1025	27799	0.0530	54.2
+miRNA co-targeting	5127	207329	3097	84818	0.0177	54.8

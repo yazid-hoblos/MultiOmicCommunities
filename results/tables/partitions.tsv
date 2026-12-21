@@ -1,0 +1,5 @@
+partition	type	genes	communities	largest	median_size	singletons
+Co-expression	consensus	3924	78	769	2	0
+Protein-protein interaction	consensus	3277	26	799	2	0
+TF co-targeting	consensus	1025	4	502	244	0
+miRNA co-targeting	consensus	3097	4	1747	614	0
