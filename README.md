@@ -86,6 +86,7 @@ src/
   consensus_clustering.py      Louvain consensus clustering of one layer
   multilayer_consensus.py      consensus across layer partitions
   analysis.py                  tables and figures
+  make_preview.py              precomputed network preview embedded in the project page
   aracne_adj_to_edgelist.pl    convert ARACNE adjacency output to an edge list (from Gene4x)
 docs/                          interactive network pages (GitHub Pages)
 run_pipeline.sh                layers → per-layer partitions → multi-layer consensus
