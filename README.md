@@ -1,10 +1,20 @@
 # MultiOmicCommunities
 
+<p align="center">
+  <a href="https://yazid-hoblos.github.io/MultiOmicCommunities/">
+    <img src="docs/assets/network_preview.png" width="640" alt="The four layers of the multi-network, genes coloured by multi-layer consensus community: click to open the interactive version">
+  </a>
+</p>
+
+<h3 align="center">
+  <a href="https://yazid-hoblos.github.io/MultiOmicCommunities/">🔗 Explore the interactive networks →</a>
+</h3>
+
+<p align="center"><sub>Four layers of the same genes, coloured by their multi-layer consensus community. Click the image to open the interactive version.</sub></p>
+
 Community detection in a four-layer gene multi-network that combines **co-expression**, **protein–protein interaction**, **transcription-factor co-targeting** and **miRNA co-targeting**. The goal is to find groups of genes that are linked by several kinds of regulatory and functional evidence at once.
 
 The approach follows Cantini et al., *Detection of gene communities in multi-networks reveals cancer drivers*, [Sci. Rep. 5, 17386 (2015)](https://doi.org/10.1038/srep17386). Each layer is sparsified to its significant backbone, the layers are aligned on a shared gene set, and consensus clustering is applied within each layer and then across the layers.
-
-**[→ Explore the interactive networks](https://yazid-hoblos.github.io/MultiOmicCommunities/)**
 
 ## Pipeline
 

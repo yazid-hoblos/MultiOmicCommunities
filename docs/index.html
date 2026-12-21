@@ -107,17 +107,6 @@
   </section>
 
   <section>
-    <h2>Pipeline</h2>
-    <p class="section-lede">From four dense networks to one set of communities.</p>
-    <ol class="steps">
-      <li><b>Backbone extraction</b>Dense weighted layers are sparsified with the disparity filter, keeping statistically significant edges.</li>
-      <li><b>Shared gene set</b>Every layer is restricted to the 3,924 genes of the co-expression backbone.</li>
-      <li><b>Per-layer communities</b>Each layer is partitioned by consensus clustering over repeated Louvain runs.</li>
-      <li><b>Multi-layer consensus</b>The four layer partitions are combined into one consensus partition.</li>
-    </ol>
-  </section>
-
-  <section>
     <h2>Interactive networks</h2>
     <p class="section-lede">Full views with search, filtering and neighbourhood highlighting. The larger ones take a few seconds to settle.</p>
     <div class="cards">
@@ -154,7 +143,17 @@
     </div>
   </section>
 
-  <footer>
+  <section>
+    <h2>Pipeline</h2>
+    <p class="section-lede">From four dense networks to one set of communities.</p>
+    <ol class="steps">
+      <li><b>Backbone extraction</b>Dense weighted layers are sparsified with the disparity filter, keeping statistically significant edges.</li>
+      <li><b>Shared gene set</b>Every layer is restricted to the 3,924 genes of the co-expression backbone.</li>
+      <li><b>Per-layer communities</b>Each layer is partitioned by consensus clustering over repeated Louvain runs.</li>
+      <li><b>Multi-layer consensus</b>The four layer partitions are combined into one consensus partition.</li>
+    </ol>
+  </section>
+ <footer>
     <span>Networks rendered with vis.js.</span>
     <a href="https://github.com/yazid-hoblos/MultiOmicCommunities">github.com/yazid-hoblos/MultiOmicCommunities</a>
   </footer>
